@@ -89,8 +89,8 @@ The debug APK is written to `android/app/build/outputs/apk/debug/`.
 
 ## Tech notes
 
-- The game is a single self-contained file: no external images, fonts or network requests at runtime.
-- Sounds are synthesized with the Web Audio API (a strike rasp when a match is picked, a short crackle/pop when it is placed); a calm background tune plays per level.
+- The game is a single self-contained file: no external images, fonts, audio files or network requests at runtime.
+- There is **no background music**. All sound effects are generated locally in code with the Web Audio API and released under the same MIT license: a soft pull-out sound when a match is picked, a light tap when it is set down, and an ignite/flame sound after a correct answer.
 - Interaction is tap-to-select, tap-to-place; no drag required.
 - Respects `prefers-reduced-motion`.
 
