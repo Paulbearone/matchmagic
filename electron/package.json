@@ -1,0 +1,34 @@
+{
+  "name": "matchmagic",
+  "productName": "MatchMagic",
+  "version": "1.0.0",
+  "description": "MatchMagic — a matchstick math puzzle. Move one matchstick to balance each equation.",
+  "main": "main.js",
+  "author": "MatchMagic contributors",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.matchmagic.game",
+    "productName": "MatchMagic",
+    "files": [
+      "main.js",
+      "../web/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "MatchMagic-Windows-portable.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Windows build outputs
+electron/build-win/
+electron/dist/
+
+# Android build outputs
+android/.gradle/
+android/app/build/
+android/dist/
+android/local.properties
+
+# Packaged artifacts (built locally, not committed)
+*.zip
+*.apk
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
