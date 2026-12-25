@@ -14,6 +14,15 @@ MatchMagic is a **math-thinking puzzle built for the compulsory-education (K–9
 
 This repository contains **puzzle methods, a game framework and templates only**. It intentionally does **not** include textbook content: no textbook passages, vocabulary lists, word lists, question banks, or curriculum-specific knowledge points. The equations are generic number/symbol matchstick puzzles, not copied from any textbook.
 
+### Offline by design
+
+MatchMagic runs **fully offline on both Windows and Android** — no network connection is needed to play:
+
+- All markup, styles, game logic, sounds and the icon are bundled inside the single HTML file; the game never fetches a CDN, external font, image, audio file or web page at runtime.
+- The Android APK does **not** request the `INTERNET` permission; it loads the copy of the game stored inside the APK (`assets/index.html`).
+- The Windows portable package launches from local files with no remote connection.
+- Progress is saved to local device storage only.
+
 ## How to play
 
 1. Tap the matchstick you want to move — it highlights.
