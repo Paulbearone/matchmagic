@@ -90,18 +90,19 @@ The debug APK is written to `android/app/build/outputs/apk/debug/`.
 ## Tech notes
 
 - The game is a single self-contained file: no external images, fonts, audio files or network requests at runtime.
-- There is **no background music**. Two CC0 field recordings are embedded as data URIs: a match-strike when a match is picked and a real match ignition after a correct answer. The "set down" tap is synthesized with the Web Audio API.
+- There is **no background music**. Three CC0 field recordings are embedded as data URIs: a match-strike when a match is picked, a match catching fire after a correct answer, and a toilet flush on a wrong answer. The "set down" tap is synthesized with the Web Audio API.
 - Interaction is tap-to-select, tap-to-place; no drag required.
 - Respects `prefers-reduced-motion`.
 
 ## Audio credits
 
-Both field recordings are released under **Creative Commons CC0 1.0 (Public Domain Dedication)** and embedded directly in the game:
+All field recordings are released under **Creative Commons CC0 1.0 (Public Domain Dedication)** and embedded directly in the game:
 
 | Event | Recording | Author | Source |
 | --- | --- | --- | --- |
 | Pick a match | "Match Strike 01" (freesound 237390) | squareal | freesound.org |
-| Match ignition | "Match Ignite.aif" (freesound 462111) | DiArchangeli | freesound.org |
+| Correct answer — match ignition | "Foley_Object_Match_Ignition_Sequence" (freesound 846930) | Nox_Sound | freesound.org |
+| Wrong answer — toilet flush | "Toilet flushing sound water" (freesound 561339) | cyberthilop | freesound.org |
 
 ## License
 
