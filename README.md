@@ -90,9 +90,18 @@ The debug APK is written to `android/app/build/outputs/apk/debug/`.
 ## Tech notes
 
 - The game is a single self-contained file: no external images, fonts, audio files or network requests at runtime.
-- There is **no background music**. All sound effects are generated locally in code with the Web Audio API and released under the same MIT license: a soft pull-out sound when a match is picked, a light tap when it is set down, and an ignite/flame sound after a correct answer.
+- There is **no background music**. Two CC0 field recordings are embedded as data URIs: a match-strike when a match is picked and a real match ignition after a correct answer. The "set down" tap is synthesized with the Web Audio API.
 - Interaction is tap-to-select, tap-to-place; no drag required.
 - Respects `prefers-reduced-motion`.
+
+## Audio credits
+
+Both field recordings are released under **Creative Commons CC0 1.0 (Public Domain Dedication)** and embedded directly in the game:
+
+| Event | Recording | Author | Source |
+| --- | --- | --- | --- |
+| Pick a match | "Match Strike 01" (freesound 237390) | squareal | freesound.org |
+| Match ignition | "Match Ignite.aif" (freesound 462111) | DiArchangeli | freesound.org |
 
 ## License
 
