@@ -500,80 +500,112 @@ function getNoiseBuf(){
   return noiseBuf;
 }
 
-/* Pull-out: soft friction as a match is slid out of the matchbox. */
+/* Pull-out: a match slid out of the box — a muted friction with light wood taps,
+   clearly duller and quieter than the ignition crackle. */
 function playPullOut(idx){
   if(!settings.fx) return;
   var ctx=ensureAC();
   if(!ctx) return;
   var t=ctx.currentTime, noise=getNoiseBuf();
+
+  /* muted box-slot friction (lowpass, short and dry) */
   var src=ctx.createBufferSource(); src.buffer=noise; src.loop=true;
-  var filter=ctx.createBiquadFilter(); filter.type='bandpass'; filter.Q.value=1.6;
+  var f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=850; f.Q.value=0.8;
   var g=ctx.createGain();
-  var bright=1+(idx%8)*0.05;
-  filter.frequency.setValueAtTime(2400*bright,t);
-  filter.frequency.exponentialRampToValueAtTime(1100*bright,t+0.12);
   g.gain.setValueAtTime(0.0001,t);
-  g.gain.linearRampToValueAtTime(0.26,t+0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
-  src.connect(filter); filter.connect(g); g.connect(fxGain);
-  src.start(t); src.stop(t+0.16);
+  g.gain.linearRampToValueAtTime(0.18,t+0.05);
+  g.gain.setValueAtTime(0.14,t+0.12);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.24);
+  src.connect(f); f.connect(g); g.connect(fxGain);
+  src.start(t); src.stop(t+0.26);
+
+  /* light taps of the stick touching the box edge */
+  [0.05,0.15].forEach(function(d){
+    var o=ctx.createOscillator(), og=ctx.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(240,t+d);
+    og.gain.setValueAtTime(0.0001,t+d);
+    og.gain.linearRampToValueAtTime(0.1,t+d+0.006);
+    og.gain.exponentialRampToValueAtTime(0.0001,t+d+0.05);
+    o.connect(og); og.connect(fxGain);
+    o.start(t+d); o.stop(t+d+0.06);
+  });
 }
 
-/* Drop: a light wooden tap when the match is set down on an empty slot. */
+/* Drop: a soft wooden tap — no friction noise, just a low knock. */
 function playDrop(){
   if(!settings.fx) return;
   var ctx=ensureAC();
   if(!ctx) return;
   var t=ctx.currentTime;
   var o=ctx.createOscillator(), og=ctx.createGain();
-  o.type='triangle';
-  o.frequency.setValueAtTime(320,t);
-  o.frequency.exponentialRampToValueAtTime(140,t+0.06);
+  o.type='sine';
+  o.frequency.setValueAtTime(300,t);
+  o.frequency.exponentialRampToValueAtTime(110,t+0.07);
   og.gain.setValueAtTime(0.0001,t);
-  og.gain.linearRampToValueAtTime(0.22,t+0.008);
-  og.gain.exponentialRampToValueAtTime(0.0001,t+0.08);
+  og.gain.linearRampToValueAtTime(0.22,t+0.006);
+  og.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
   o.connect(og); og.connect(fxGain);
   o.start(t); o.stop(t+0.1);
+  var o2=ctx.createOscillator(), g2=ctx.createGain();
+  o2.type='triangle'; o2.frequency.value=520;
+  g2.gain.setValueAtTime(0.0001,t);
+  g2.gain.linearRampToValueAtTime(0.06,t+0.004);
+  g2.gain.exponentialRampToValueAtTime(0.0001,t+0.05);
+  o2.connect(g2); g2.connect(fxGain);
+  o2.start(t); o2.stop(t+0.06);
 }
 
-/* Ignite: plays after a correct answer — a short strike rasp, then a flame pop/crackle. */
+/* Ignite: a high-pitched strike rasp, then a steady flame hiss with a few crackles.
+   Longest and brightest of the three, so it reads clearly as "lit". */
 function playIgnite(){
   if(!settings.fx) return;
   var ctx=ensureAC();
   if(!ctx) return;
   var t=ctx.currentTime, noise=getNoiseBuf();
 
-  /* strike rasp */
+  /* 1. strike rasp: bright high-frequency burst */
   var s1=ctx.createBufferSource(); s1.buffer=noise; s1.loop=true;
-  var f1=ctx.createBiquadFilter(); f1.type='bandpass'; f1.Q.value=1.2;
-  f1.frequency.setValueAtTime(3000,t);
-  f1.frequency.exponentialRampToValueAtTime(900,t+0.12);
+  var f1=ctx.createBiquadFilter(); f1.type='highpass'; f1.frequency.value=2600;
   var g1=ctx.createGain();
   g1.gain.setValueAtTime(0.0001,t);
-  g1.gain.linearRampToValueAtTime(0.4,t+0.015);
-  g1.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
+  g1.gain.linearRampToValueAtTime(0.35,t+0.01);
+  g1.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
   s1.connect(f1); f1.connect(g1); g1.connect(fxGain);
-  s1.start(t); s1.stop(t+0.16);
+  s1.start(t); s1.stop(t+0.1);
 
-  /* flame crackle + soft pop shortly after */
-  var t2=t+0.16;
+  /* 2. flame hiss: sustained high-pass noise */
+  var t2=t+0.09;
   var s2=ctx.createBufferSource(); s2.buffer=noise; s2.loop=true;
-  var f2=ctx.createBiquadFilter(); f2.type='bandpass'; f2.frequency.value=1500; f2.Q.value=0.9;
+  var f2=ctx.createBiquadFilter(); f2.type='highpass'; f2.frequency.value=1700;
   var g2=ctx.createGain();
   g2.gain.setValueAtTime(0.0001,t2);
-  g2.gain.linearRampToValueAtTime(0.3,t2+0.02);
-  g2.gain.exponentialRampToValueAtTime(0.0001,t2+0.28);
+  g2.gain.linearRampToValueAtTime(0.16,t2+0.08);
+  g2.gain.setValueAtTime(0.16,t2+0.35);
+  g2.gain.exponentialRampToValueAtTime(0.0001,t2+0.6);
   s2.connect(f2); f2.connect(g2); g2.connect(fxGain);
-  s2.start(t2); s2.stop(t2+0.3);
+  s2.start(t2); s2.stop(t2+0.62);
+
+  /* 3. scattered crackle pops */
+  var pops=[0.18,0.32,0.47];
+  pops.forEach(function(d,i){
+    var p=ctx.createBufferSource(); p.buffer=noise; p.loop=true;
+    var pf=ctx.createBiquadFilter(); pf.type='bandpass'; pf.frequency.value=1800+i*300; pf.Q.value=2;
+    var pg=ctx.createGain();
+    pg.gain.setValueAtTime(0.0001,t+d);
+    pg.gain.linearRampToValueAtTime(0.12,t+d+0.005);
+    pg.gain.exponentialRampToValueAtTime(0.0001,t+d+0.05);
+    p.connect(pf); pf.connect(pg); pg.connect(fxGain);
+    p.start(t+d); p.stop(t+d+0.06);
+  });
+
+  /* 4. low flame rumble underneath */
   var o=ctx.createOscillator(), og=ctx.createGain();
-  o.type='sine';
-  o.frequency.setValueAtTime(180,t2);
-  o.frequency.exponentialRampToValueAtTime(70,t2+0.16);
+  o.type='sine'; o.frequency.setValueAtTime(150,t2);
   og.gain.setValueAtTime(0.0001,t2);
-  og.gain.linearRampToValueAtTime(0.26,t2+0.015);
-  og.gain.exponentialRampToValueAtTime(0.0001,t2+0.18);
+  og.gain.linearRampToValueAtTime(0.1,t2+0.06);
+  og.gain.exponentialRampToValueAtTime(0.0001,t2+0.4);
   o.connect(og); og.connect(fxGain);
-  o.start(t2); o.stop(t2+0.2);
+  o.start(t2); o.stop(t2+0.42);
 }
 
 function applyVolume(){
